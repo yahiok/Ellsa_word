@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><style>
+
+@font-face { font-family: 'Cormorant'; src: url('fonts/cormorant.ttf'); font-weight: 300 700; font-style: normal; }
+@font-face { font-family: 'Cormorant'; src: url('fonts/cormorant-italic.ttf'); font-weight: 300 700; font-style: italic; }
+@font-face { font-family: 'Inter'; src: url('fonts/inter.ttf'); font-weight: 100 900; font-style: normal; }
+@font-face { font-family: 'Inter'; src: url('fonts/inter-italic.ttf'); font-weight: 100 900; font-style: italic; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 1080px; height: 1350px; overflow: hidden; }
+
+body { font-family: 'Inter', sans-serif; background: #F4F2EC; }
+
+.card { position: relative; width: 1080px; height: 1350px; overflow: hidden; background: #F4F2EC; color: #131B17; display: flex; flex-direction: column; }
+
+header {
+  height: 252px; background: #0E5B45; color: #F7F4EA; padding: 64px 84px;
+  display: flex; align-items: flex-start; justify-content: space-between; position: relative; overflow: hidden;
+}
+header::after {
+  content: ""; position: absolute; width: 360px; height: 360px; border-radius: 50%;
+  border: 1px solid rgba(247,244,234,.18); right: -90px; top: -150px;
+}
+header::before {
+  content: ""; position: absolute; width: 120px; height: 120px; border-radius: 50%;
+  background: rgba(247,244,234,.08); right: 86px; top: 138px;
+}
+.eyebrow { font-size: 22px; font-weight: 750; letter-spacing: .3em; text-transform: uppercase; }
+.eyebrow-line { width: 54px; height: 4px; background: #D9B36A; margin-top: 22px; }
+.header-right { text-align: right; position: relative; z-index: 2; }
+.header-date { font-size: 22px; font-weight: 500; letter-spacing: .03em; color: #E9E4D6; }
+.header-tag { margin-top: 10px; font-size: 13px; font-weight: 650; letter-spacing: .24em; text-transform: uppercase; color: rgba(247,244,234,.62); }
+
+main { flex: 1; padding: 54px 84px 26px; display: flex; flex-direction: column; justify-content: center; gap: 46px; }
+.entry { display: grid; grid-template-columns: 94px 1fr; gap: 8px 24px; align-items: start; }
+.index { grid-column: 1; font-size: 23px; font-weight: 800; letter-spacing: .02em; color: #0E5B45; padding-top: 7px; }
+.body { grid-column: 2; }
+.source { display: flex; align-items: center; gap: 11px; font-size: 16px; font-weight: 750; letter-spacing: .18em; text-transform: uppercase; color: #68716B; }
+.badge { background: #0E5B45; color: #F7F4EA; padding: 5px 10px 4px; border-radius: 4px; font-size: 14px; font-weight: 800; letter-spacing: .1em; }
+.word { font-size: 118px; font-weight: 800; letter-spacing: -.052em; line-height: 1.06; color: #121A16; margin-top: 6px; }
+.pron { font-size: 25px; font-weight: 500; letter-spacing: .015em; color: #0E5B45; margin-top: 14px; }
+.definition { font-size: 30px; font-weight: 450; line-height: 1.36; color: #2B332E; margin-top: 14px; max-width: 740px; }
+.example { font-size: 24px; font-style: italic; font-weight: 430; color: #6D766F; margin-top: 12px; }
+
+.rule { height: 1px; background: #D8D5CB; margin-left: 118px; }
+
+footer {
+  margin: 0 84px 50px; padding-top: 26px; border-top: 1px solid #D8D5CB;
+  display: flex; align-items: center; justify-content: space-between;
+  font-size: 19px; font-weight: 650; letter-spacing: .035em; color: #3F4842;
+}
+footer .handles { display: flex; align-items: center; gap: 18px; }
+footer .sep { width: 16px; height: 2px; background: #0E5B45; }
+footer .square { width: 14px; height: 14px; background: #D9B36A; }
+</style></head>
+<body>
+<div class="card">
+  <header>
+    <div class="header-left">
+      <div class="eyebrow">Word of the Day</div>
+      <div class="eyebrow-line"></div>
+    </div>
+    <div class="header-right">
+      <div class="header-date">December 19, 2026</div>
+      <div class="header-tag">English &middot; Daily</div>
+    </div>
+  </header>
+  <main>
+    <section class="entry">
+      <div class="index">01</div>
+      <div class="body">
+        <div class="source"><span class="badge">US</span>Merriam-Webster</div>
+        <div class="word">serendipity</div>
+        <div class="pron">/ˌser-ən-ˈdi-pə-tē/</div>
+        <p class="definition">Finding valuable things not sought for.</p>
+        <p class="example">e.g. “A fortunate stroke of serendipity.”</p>
+      </div>
+    </section>
+    <div class="rule"></div>
+    <section class="entry">
+      <div class="index">02</div>
+      <div class="body">
+        <div class="source"><span class="badge">UK</span>Oxford</div>
+        <div class="word">ephemeral</div>
+        <div class="pron">/ɪˈfem(ə)rəl/</div>
+        <p class="definition">Lasting for a very short time.</p>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="handles"><span>@ELLSA_FUM</span><span class="sep"></span><span>@EllsaWordOfTheDayBot</span></div>
+    <div class="square"></div>
+  </footer>
+</div>
+</body></html>

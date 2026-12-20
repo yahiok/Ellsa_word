@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><style>
+
+@font-face { font-family: 'Cormorant'; src: url('fonts/cormorant.ttf'); font-weight: 300 700; font-style: normal; }
+@font-face { font-family: 'Cormorant'; src: url('fonts/cormorant-italic.ttf'); font-weight: 300 700; font-style: italic; }
+@font-face { font-family: 'Inter'; src: url('fonts/inter.ttf'); font-weight: 100 900; font-style: normal; }
+@font-face { font-family: 'Inter'; src: url('fonts/inter-italic.ttf'); font-weight: 100 900; font-style: italic; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 1080px; height: 1350px; overflow: hidden; }
+
+body { font-family: 'Inter', sans-serif; background: #0A111E; }
+
+.card {
+  position: relative; width: 1080px; height: 1350px; overflow: hidden;
+  background:
+    radial-gradient(1100px 680px at 50% -4%, rgba(224,178,92,.16), transparent 62%),
+    radial-gradient(900px 620px at 88% 106%, rgba(68,108,178,.20), transparent 64%),
+    linear-gradient(158deg, #0B1324 0%, #111D33 54%, #0A111E 100%);
+  color: #F5EDDD;
+}
+.stars { position: absolute; inset: 0; pointer-events: none; }
+.frame-outer { position: absolute; inset: 40px; border: 1px solid rgba(224,178,92,.36); }
+.frame-inner { position: absolute; inset: 50px; border: 1px solid rgba(224,178,92,.12); }
+
+.content {
+  position: relative; z-index: 2; height: 100%;
+  padding: 102px 112px 80px; display: flex; flex-direction: column; align-items: center; text-align: center;
+}
+
+header { width: 100%; }
+.eyebrow { font-size: 21px; font-weight: 600; letter-spacing: .46em; text-transform: uppercase; color: #E0B25C; padding-left: .46em; }
+.date-row { margin-top: 18px; display: flex; align-items: center; justify-content: center; gap: 18px; font-size: 21px; font-weight: 450; letter-spacing: .07em; color: #A8B1C3; }
+.date-row .ln { width: 54px; height: 1px; background: rgba(224,178,92,.4); }
+
+main { flex: 1; width: 100%; display: flex; flex-direction: column; justify-content: center; align-items: center; padding-top: 4px; }
+
+.source { display: flex; align-items: center; justify-content: center; gap: 15px; font-size: 17px; font-weight: 650; letter-spacing: .28em; text-transform: uppercase; color: #E0B25C; }
+.source .ln { width: 50px; height: 1px; background: rgba(224,178,92,.45); }
+.badge { border: 1px solid rgba(224,178,92,.55); border-radius: 999px; padding: 4px 11px 3px; font-size: 13px; font-weight: 750; letter-spacing: .16em; color: #ECC680; }
+.word {
+  font-family: 'Cormorant', serif; font-weight: 550; font-size: 166px; line-height: 1.08;
+  letter-spacing: -.012em; color: #F5EDDD; margin-top: 2px;
+  text-shadow: 0 0 46px rgba(224,178,92,.24), 0 2px 0 rgba(0,0,0,.28);
+}
+.pron { font-size: 24px; font-weight: 450; letter-spacing: .03em; color: #E0B25C; margin-top: 8px; }
+.definition { font-size: 28px; font-weight: 400; line-height: 1.44; color: #D8DBD6; margin-top: 16px; max-width: 780px; }
+.example { font-family: 'Cormorant', serif; font-style: italic; font-weight: 500; font-size: 33px; color: #B9C1CE; margin-top: 12px; }
+
+.divider { display: flex; align-items: center; justify-content: center; gap: 20px; margin: 40px 0 38px; width: 100%; }
+.divider .ln { flex: 1; max-width: 150px; height: 1px; }
+.divider .ln.l { background: linear-gradient(to right, transparent, rgba(224,178,92,.55)); }
+.divider .ln.r { background: linear-gradient(to left, transparent, rgba(224,178,92,.55)); }
+
+footer {
+  width: 100%; border-top: 1px solid rgba(224,178,92,.24); padding-top: 24px;
+  display: flex; align-items: center; justify-content: center; gap: 20px;
+  font-size: 19px; font-weight: 500; letter-spacing: .09em; color: #9DA7B9;
+}
+footer .sep { width: 5px; height: 5px; border-radius: 50%; background: #E0B25C; }
+</style></head>
+<body>
+<div class="card">
+  <div class="stars"><span style="position:absolute;left:488.6px;top:755.7px;width:2.48px;height:2.48px;border-radius:50%;background:#DCE6FF;opacity:0.37;"></span><span style="position:absolute;left:634.4px;top:249.3px;width:1.82px;height:1.82px;border-radius:50%;background:#DCE6FF;opacity:0.45;"></span><span style="position:absolute;left:101.7px;top:409.6px;width:1.15px;height:1.15px;border-radius:50%;background:#DCE6FF;opacity:0.53;"></span><span style="position:absolute;left:45.2px;top:1326.0px;width:2.54px;height:2.54px;border-radius:50%;background:#DCE6FF;opacity:0.46;"></span><span style="position:absolute;left:170.1px;top:20.3px;width:1.85px;height:1.85px;border-radius:50%;background:#E8C07A;opacity:0.19;"></span><span style="position:absolute;left:261.3px;top:40.6px;width:1.74px;height:1.74px;border-radius:50%;background:#DCE6FF;opacity:0.36;"></span><span style="position:absolute;left:560.7px;top:864.4px;width:1.80px;height:1.80px;border-radius:50%;background:#DCE6FF;opacity:0.46;"></span><span style="position:absolute;left:300.4px;top:1346.8px;width:2.59px;height:2.59px;border-radius:50%;background:#DCE6FF;opacity:0.55;"></span><span style="position:absolute;left:340.5px;top:310.0px;width:1.46px;height:1.46px;border-radius:50%;background:#DCE6FF;opacity:0.19;"></span><span style="position:absolute;left:432.4px;top:1142.9px;width:1.62px;height:1.62px;border-radius:50%;background:#DCE6FF;opacity:0.60;"></span><span style="position:absolute;left:0.6px;top:283.1px;width:2.46px;height:2.46px;border-radius:50%;background:#DCE6FF;opacity:0.38;"></span><span style="position:absolute;left:429.2px;top:98.6px;width:2.01px;height:2.01px;border-radius:50%;background:#DCE6FF;opacity:0.52;"></span><span style="position:absolute;left:94.1px;top:449.0px;width:2.54px;height:2.54px;border-radius:50%;background:#E8C07A;opacity:0.51;"></span><span style="position:absolute;left:266.1px;top:136.4px;width:1.10px;height:1.10px;border-radius:50%;background:#E8C07A;opacity:0.53;"></span><span style="position:absolute;left:604.0px;top:604.0px;width:1.31px;height:1.31px;border-radius:50%;background:#E8C07A;opacity:0.50;"></span><span style="position:absolute;left:695.2px;top:157.3px;width:1.67px;height:1.67px;border-radius:50%;background:#DCE6FF;opacity:0.26;"></span><span style="position:absolute;left:1048.6px;top:1084.6px;width:1.49px;height:1.49px;border-radius:50%;background:#E8C07A;opacity:0.57;"></span><span style="position:absolute;left:425.8px;top:1153.4px;width:2.03px;height:2.03px;border-radius:50%;background:#DCE6FF;opacity:0.21;"></span><span style="position:absolute;left:230.3px;top:348.7px;width:2.24px;height:2.24px;border-radius:50%;background:#DCE6FF;opacity:0.31;"></span><span style="position:absolute;left:79.3px;top:121.7px;width:1.93px;height:1.93px;border-radius:50%;background:#DCE6FF;opacity:0.27;"></span><span style="position:absolute;left:401.4px;top:611.8px;width:2.53px;height:2.53px;border-radius:50%;background:#DCE6FF;opacity:0.38;"></span><span style="position:absolute;left:935.8px;top:246.8px;width:1.25px;height:1.25px;border-radius:50%;background:#DCE6FF;opacity:0.58;"></span><span style="position:absolute;left:269.5px;top:256.2px;width:2.18px;height:2.18px;border-radius:50%;background:#E8C07A;opacity:0.59;"></span><span style="position:absolute;left:1026.1px;top:1191.0px;width:1.97px;height:1.97px;border-radius:50%;background:#E8C07A;opacity:0.35;"></span><span style="position:absolute;left:41.8px;top:1299.6px;width:1.38px;height:1.38px;border-radius:50%;background:#DCE6FF;opacity:0.48;"></span><span style="position:absolute;left:889.6px;top:805.2px;width:1.47px;height:1.47px;border-radius:50%;background:#DCE6FF;opacity:0.24;"></span><span style="position:absolute;left:74.3px;top:308.3px;width:1.89px;height:1.89px;border-radius:50%;background:#DCE6FF;opacity:0.55;"></span><span style="position:absolute;left:302.6px;top:1238.4px;width:1.33px;height:1.33px;border-radius:50%;background:#DCE6FF;opacity:0.17;"></span><span style="position:absolute;left:481.4px;top:81.6px;width:1.28px;height:1.28px;border-radius:50%;background:#DCE6FF;opacity:0.33;"></span><span style="position:absolute;left:142.1px;top:488.9px;width:2.43px;height:2.43px;border-radius:50%;background:#DCE6FF;opacity:0.61;"></span><span style="position:absolute;left:746.5px;top:789.0px;width:1.22px;height:1.22px;border-radius:50%;background:#E8C07A;opacity:0.18;"></span><span style="position:absolute;left:983.0px;top:946.3px;width:2.54px;height:2.54px;border-radius:50%;background:#DCE6FF;opacity:0.17;"></span><span style="position:absolute;left:520.8px;top:986.2px;width:1.51px;height:1.51px;border-radius:50%;background:#E8C07A;opacity:0.62;"></span><span style="position:absolute;left:589.8px;top:995.0px;width:2.44px;height:2.44px;border-radius:50%;background:#DCE6FF;opacity:0.50;"></span><span style="position:absolute;left:856.7px;top:1235.3px;width:1.56px;height:1.56px;border-radius:50%;background:#DCE6FF;opacity:0.48;"></span><span style="position:absolute;left:940.8px;top:563.2px;width:2.26px;height:2.26px;border-radius:50%;background:#DCE6FF;opacity:0.56;"></span><span style="position:absolute;left:675.0px;top:516.2px;width:1.93px;height:1.93px;border-radius:50%;background:#E8C07A;opacity:0.44;"></span><span style="position:absolute;left:690.6px;top:1341.0px;width:2.41px;height:2.41px;border-radius:50%;background:#DCE6FF;opacity:0.49;"></span><span style="position:absolute;left:793.8px;top:784.3px;width:1.70px;height:1.70px;border-radius:50%;background:#E8C07A;opacity:0.55;"></span><span style="position:absolute;left:810.2px;top:40.2px;width:1.96px;height:1.96px;border-radius:50%;background:#E8C07A;opacity:0.38;"></span><span style="position:absolute;left:754.2px;top:671.3px;width:1.98px;height:1.98px;border-radius:50%;background:#DCE6FF;opacity:0.58;"></span><span style="position:absolute;left:12.2px;top:406.4px;width:2.09px;height:2.09px;border-radius:50%;background:#E8C07A;opacity:0.25;"></span><span style="position:absolute;left:978.2px;top:891.0px;width:1.71px;height:1.71px;border-radius:50%;background:#DCE6FF;opacity:0.57;"></span><span style="position:absolute;left:719.2px;top:268.0px;width:1.69px;height:1.69px;border-radius:50%;background:#DCE6FF;opacity:0.53;"></span><span style="position:absolute;left:950.7px;top:519.0px;width:1.93px;height:1.93px;border-radius:50%;background:#E8C07A;opacity:0.31;"></span><span style="position:absolute;left:536.2px;top:1130.1px;width:2.36px;height:2.36px;border-radius:50%;background:#DCE6FF;opacity:0.49;"></span><span style="position:absolute;left:298.9px;top:228.3px;width:1.72px;height:1.72px;border-radius:50%;background:#E8C07A;opacity:0.29;"></span><span style="position:absolute;left:447.1px;top:844.7px;width:1.79px;height:1.79px;border-radius:50%;background:#DCE6FF;opacity:0.31;"></span><span style="position:absolute;left:1060.6px;top:610.8px;width:1.12px;height:1.12px;border-radius:50%;background:#DCE6FF;opacity:0.17;"></span><span style="position:absolute;left:44.8px;top:956.7px;width:1.91px;height:1.91px;border-radius:50%;background:#DCE6FF;opacity:0.30;"></span><span style="position:absolute;left:20.6px;top:183.4px;width:1.73px;height:1.73px;border-radius:50%;background:#DCE6FF;opacity:0.17;"></span><span style="position:absolute;left:256.4px;top:190.2px;width:1.08px;height:1.08px;border-radius:50%;background:#DCE6FF;opacity:0.45;"></span><span style="position:absolute;left:680.4px;top:884.3px;width:2.29px;height:2.29px;border-radius:50%;background:#DCE6FF;opacity:0.60;"></span><span style="position:absolute;left:215.3px;top:641.4px;width:1.29px;height:1.29px;border-radius:50%;background:#DCE6FF;opacity:0.16;"></span><span style="position:absolute;left:771.3px;top:241.8px;width:1.44px;height:1.44px;border-radius:50%;background:#DCE6FF;opacity:0.32;"></span><span style="position:absolute;left:562.1px;top:829.5px;width:2.21px;height:2.21px;border-radius:50%;background:#DCE6FF;opacity:0.34;"></span><span style="position:absolute;left:978.7px;top:117.7px;width:2.49px;height:2.49px;border-radius:50%;background:#E8C07A;opacity:0.49;"></span><span style="position:absolute;left:489.8px;top:844.5px;width:2.46px;height:2.46px;border-radius:50%;background:#DCE6FF;opacity:0.33;"></span><span style="position:absolute;left:949.7px;top:1075.6px;width:2.51px;height:2.51px;border-radius:50%;background:#DCE6FF;opacity:0.37;"></span><span style="position:absolute;left:221.3px;top:974.6px;width:2.31px;height:2.31px;border-radius:50%;background:#DCE6FF;opacity:0.46;"></span><span style="position:absolute;left:230.4px;top:1215.0px;width:2.57px;height:2.57px;border-radius:50%;background:#DCE6FF;opacity:0.61;"></span><span style="position:absolute;left:854.1px;top:432.5px;width:2.46px;height:2.46px;border-radius:50%;background:#DCE6FF;opacity:0.55;"></span><span style="position:absolute;left:89.4px;top:595.2px;width:1.88px;height:1.88px;border-radius:50%;background:#DCE6FF;opacity:0.51;"></span><span style="position:absolute;left:30.7px;top:1092.3px;width:1.10px;height:1.10px;border-radius:50%;background:#E8C07A;opacity:0.53;"></span><span style="position:absolute;left:361.8px;top:1063.7px;width:1.22px;height:1.22px;border-radius:50%;background:#DCE6FF;opacity:0.23;"></span><span style="position:absolute;left:781.5px;top:1134.0px;width:2.10px;height:2.10px;border-radius:50%;background:#DCE6FF;opacity:0.60;"></span><span style="position:absolute;left:1025.1px;top:116.1px;width:1.35px;height:1.35px;border-radius:50%;background:#DCE6FF;opacity:0.40;"></span><span style="position:absolute;left:787.2px;top:862.5px;width:1.84px;height:1.84px;border-radius:50%;background:#DCE6FF;opacity:0.55;"></span><span style="position:absolute;left:336.6px;top:514.6px;width:2.35px;height:2.35px;border-radius:50%;background:#E8C07A;opacity:0.57;"></span><span style="position:absolute;left:918.8px;top:1307.4px;width:1.84px;height:1.84px;border-radius:50%;background:#E8C07A;opacity:0.42;"></span><span style="position:absolute;left:578.8px;top:679.3px;width:1.97px;height:1.97px;border-radius:50%;background:#DCE6FF;opacity:0.17;"></span><span style="position:absolute;left:557.3px;top:540.8px;width:2.28px;height:2.28px;border-radius:50%;background:#DCE6FF;opacity:0.42;"></span><span style="position:absolute;left:746.3px;top:89.0px;width:1.86px;height:1.86px;border-radius:50%;background:#DCE6FF;opacity:0.35;"></span><span style="position:absolute;left:997.3px;top:363.4px;width:1.76px;height:1.76px;border-radius:50%;background:#DCE6FF;opacity:0.22;"></span><span style="position:absolute;left:881.0px;top:1215.7px;width:1.76px;height:1.76px;border-radius:50%;background:#E8C07A;opacity:0.31;"></span><span style="position:absolute;left:667.3px;top:1249.1px;width:1.21px;height:1.21px;border-radius:50%;background:#E8C07A;opacity:0.52;"></span><span style="position:absolute;left:209.6px;top:306.8px;width:2.10px;height:2.10px;border-radius:50%;background:#DCE6FF;opacity:0.31;"></span><span style="position:absolute;left:669.3px;top:141.6px;width:2.17px;height:2.17px;border-radius:50%;background:#DCE6FF;opacity:0.22;"></span><span style="position:absolute;left:270.6px;top:266.9px;width:1.85px;height:1.85px;border-radius:50%;background:#DCE6FF;opacity:0.36;"></span><span style="position:absolute;left:446.5px;top:714.6px;width:1.26px;height:1.26px;border-radius:50%;background:#DCE6FF;opacity:0.25;"></span></div>
+  <div class="frame-outer"></div>
+  <div class="frame-inner"></div>
+  <div class="content">
+    <header>
+      <div class="eyebrow">Word of the Day</div>
+      <div class="date-row"><span class="ln"></span>December 19, 2026<span class="ln"></span></div>
+    </header>
+    <main>
+      <section class="entry">
+        <div class="source"><span class="ln"></span><span class="badge">US</span>Merriam-Webster<span class="ln"></span></div>
+        <div class="word">serendipity</div>
+        <div class="pron">/ˌser-ən-ˈdi-pə-tē/</div>
+        <p class="definition">Finding valuable things not sought for.</p>
+        <p class="example">e.g. “A fortunate stroke of serendipity.”</p>
+      </section>
+      <div class="divider">
+        <span class="ln l"></span>
+        <svg width="16" height="16" viewBox="0 0 16 16"><path d="M8 0 L9.6 6.4 L16 8 L9.6 9.6 L8 16 L6.4 9.6 L0 8 L6.4 6.4 Z" fill="#E0B25C"/></svg>
+        <span class="ln r"></span>
+      </div>
+      <section class="entry">
+        <div class="source"><span class="ln"></span><span class="badge">UK</span>Oxford<span class="ln"></span></div>
+        <div class="word">ephemeral</div>
+        <div class="pron">/ɪˈfem(ə)rəl/</div>
+        <p class="definition">Lasting for a very short time.</p>
+      </section>
+    </main>
+    <footer><span>@ELLSA_FUM</span><span class="sep"></span><span>@EllsaWordOfTheDayBot</span></footer>
+  </div>
+</div>
+</body></html>

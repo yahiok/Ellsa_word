@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><style>
+
+@font-face { font-family: 'Cormorant'; src: url('fonts/cormorant.ttf'); font-weight: 300 700; font-style: normal; }
+@font-face { font-family: 'Cormorant'; src: url('fonts/cormorant-italic.ttf'); font-weight: 300 700; font-style: italic; }
+@font-face { font-family: 'Inter'; src: url('fonts/inter.ttf'); font-weight: 100 900; font-style: normal; }
+@font-face { font-family: 'Inter'; src: url('fonts/inter-italic.ttf'); font-weight: 100 900; font-style: italic; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 1080px; height: 1350px; overflow: hidden; }
+
+body { font-family: 'Inter', sans-serif; background: #F3ECDD; }
+
+.card {
+  position: relative; width: 1080px; height: 1350px; overflow: hidden;
+  background:
+    radial-gradient(circle at 18% 8%, rgba(255,255,255,.55), transparent 42%),
+    radial-gradient(circle at 86% 94%, rgba(166,126,66,.14), transparent 52%),
+    #F3ECDD;
+  color: #1B2633;
+}
+.grain {
+  position: absolute; inset: 0; opacity: .07; pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='320'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+.frame-outer { position: absolute; inset: 40px; border: 1px solid rgba(163,124,63,.78); }
+.frame-inner { position: absolute; inset: 50px; border: 1px solid rgba(163,124,63,.26); }
+
+.content {
+  position: relative; z-index: 2; height: 100%;
+  padding: 104px 112px 82px; display: flex; flex-direction: column;
+}
+
+header { text-align: center; }
+.eyebrow {
+  font-size: 21px; font-weight: 650; letter-spacing: .44em;
+  text-transform: uppercase; color: #9C7738; padding-left: .44em;
+}
+.date-row {
+  margin-top: 17px; display: flex; align-items: center; justify-content: center; gap: 20px;
+  font-size: 21px; font-weight: 500; letter-spacing: .07em; color: #4E5966;
+}
+.date-row .ln { width: 64px; height: 1px; background: rgba(156,119,56,.45); }
+
+main { flex: 1; display: flex; flex-direction: column; justify-content: center; padding-top: 6px; }
+
+.source {
+  display: flex; align-items: center; gap: 14px;
+  font-size: 18px; font-weight: 650; letter-spacing: .24em; text-transform: uppercase; color: #8A6A34;
+}
+.badge {
+  border: 1px solid rgba(156,119,56,.6); border-radius: 999px;
+  padding: 5px 13px 4px; font-size: 14px; font-weight: 750; letter-spacing: .14em; color: #7C5E2B;
+}
+.word {
+  font-family: 'Cormorant', serif; font-weight: 550; font-size: 160px;
+  line-height: 1.08; letter-spacing: -.022em; color: #15202D; margin-top: 4px;
+}
+.pron {
+  font-size: 25px; font-weight: 450; letter-spacing: .025em; color: #8E6D37; margin-top: 10px;
+}
+.definition {
+  font-size: 29px; font-weight: 430; line-height: 1.42; color: #2B3541;
+  margin-top: 16px; max-width: 800px;
+}
+.example {
+  font-family: 'Cormorant', serif; font-style: italic; font-weight: 500;
+  font-size: 32px; color: #5E6873; margin-top: 12px;
+}
+
+.divider { display: flex; align-items: center; gap: 18px; margin: 44px 0 42px; }
+.divider .ln { flex: 1; height: 1px; background: rgba(156,119,56,.42); }
+.divider .gem { width: 9px; height: 9px; background: #A17D42; transform: rotate(45deg); }
+.divider .dot { width: 4px; height: 4px; border-radius: 50%; background: rgba(156,119,56,.65); }
+
+footer {
+  border-top: 1px solid rgba(156,119,56,.34); padding-top: 24px;
+  display: flex; align-items: center; justify-content: center; gap: 20px;
+  font-size: 19px; font-weight: 550; letter-spacing: .09em; color: #6E6658;
+}
+footer .sep { width: 5px; height: 5px; border-radius: 50%; background: #A17D42; }
+</style></head>
+<body>
+<div class="card">
+  <div class="grain"></div>
+  <div class="frame-outer"></div>
+  <div class="frame-inner"></div>
+  <div class="content">
+    <header>
+      <div class="eyebrow">Word of the Day</div>
+      <div class="date-row"><span class="ln"></span>December 19, 2026<span class="ln"></span></div>
+    </header>
+    <main>
+      <section class="entry">
+        <div class="source"><span class="badge">US</span>Merriam-Webster</div>
+        <div class="word">serendipity</div>
+        <div class="pron">/ˌser-ən-ˈdi-pə-tē/</div>
+        <p class="definition">Finding valuable things not sought for.</p>
+        <p class="example">e.g. “A fortunate stroke of serendipity.”</p>
+      </section>
+      <div class="divider"><span class="ln"></span><span class="dot"></span><span class="gem"></span><span class="dot"></span><span class="ln"></span></div>
+      <section class="entry">
+        <div class="source"><span class="badge">UK</span>Oxford</div>
+        <div class="word">ephemeral</div>
+        <div class="pron">/ɪˈfem(ə)rəl/</div>
+        <p class="definition">Lasting for a very short time.</p>
+      </section>
+    </main>
+    <footer><span>@ELLSA_FUM</span><span class="sep"></span><span>@EllsaWordOfTheDayBot</span></footer>
+  </div>
+</div>
+</body></html>
