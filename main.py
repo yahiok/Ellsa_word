@@ -103,11 +103,16 @@ def load_state():
         with open(CHATS_FILE, "r", encoding="utf-8") as f:
             state = json.load(f)
     except (OSError, ValueError) as e:
-        print(f"WARNING: could not read {CHATS_FILE} ({e}); starting from an empty state.")
-        return default_state()
-    if not isinstance(state, dict):
-        print(f"WARNING: {CHATS_FILE} is not a JSON object; starting from an empty state.")
-        return default_state()
+        raise RuntimeError(
+            f"ERROR: could not read {CHATS_FILE} ({e}). Refusing to start from an "
+            "empty chat list, because that would overwrite the saved subscribers. "
+            "Fix or restore the file (check for leftover Git conflict markers)."
+        ) from e
+    if not isinstance(state, dict) or not isinstance(state.get("chat_ids", []), list):
+        raise RuntimeError(
+            f"ERROR: {CHATS_FILE} is not a valid state file. Refusing to start "
+            "from an empty chat list; fix or restore the file."
+        )
     state.setdefault("chat_ids", [])
     state.setdefault("last_update_id", 0)
     state.setdefault("last_sent_date", None)
@@ -599,7 +604,11 @@ def main():
         print("ERROR: TELEGRAM_BOT_TOKEN environment variable is not set.")
         sys.exit(1)
 
-    state = load_state()
+    try:
+        state = load_state()
+    except RuntimeError as e:
+        print(e)
+        sys.exit(1)
 
     # Persist immediately: getUpdates confirms updates to Telegram, so if a
     # later step crashes, anything not written here is lost for good.

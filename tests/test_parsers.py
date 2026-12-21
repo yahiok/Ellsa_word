@@ -205,9 +205,22 @@ def test_load_state_repairs_missing_keys(tmp_path, monkeypatch):
     assert state["last_sent_date"] is None
 
 
-def test_load_state_survives_corrupt_json(tmp_path, monkeypatch):
+def test_load_state_refuses_corrupt_json(tmp_path, monkeypatch):
     path = tmp_path / "chats.json"
     path.write_text("{not json", encoding="utf-8")
     monkeypatch.setattr(main, "CHATS_FILE", str(path))
 
-    assert main.load_state() == main.default_state()
+    with pytest.raises(RuntimeError, match="Refusing to start from an empty chat list"):
+        main.load_state()
+
+
+def test_load_state_refuses_conflict_markers(tmp_path, monkeypatch):
+    path = tmp_path / "chats.json"
+    path.write_text(
+        "<<<<<<< Updated upstream\n{}\n=======\n{}\n>>>>>>> Stashed changes\n",
+        encoding="utf-8",
+    )
+    monkeypatch.setattr(main, "CHATS_FILE", str(path))
+
+    with pytest.raises(RuntimeError, match="Refusing to start from an empty chat list"):
+        main.load_state()
