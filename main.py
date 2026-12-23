@@ -44,6 +44,9 @@ HEADERS = {"User-Agent": "Mozilla/5.0 (compatible; WordOfTheDayBot/1.0)"}
 # Telegram rejects anything over 4096 characters; leave a little headroom.
 MAX_MESSAGE_LEN = 4000
 
+# Telegram caps a photo caption at 1024 characters.
+MAX_CAPTION_LEN = 1024
+
 # Iran stopped observing daylight saving time in 2022, but keep this a real
 # timezone so the schedule stays correct if that ever changes again.
 try:
@@ -487,7 +490,9 @@ def format_caption(mw):
     header = "📖 <b>Word of the Day</b>"
     if mw and mw.get("date"):
         header += f" — {escape_html(mw['date'])}"
-    return _truncate_html(f"{header}\n@ELLSA_FUM\n@EllsaWordOfTheDayBot", 1024)
+    return _truncate_html(
+        f"{header}\n@ELLSA_FUM\n@EllsaWordOfTheDayBot", MAX_CAPTION_LEN
+    )
 
 
 # Telegram error descriptions that mean "this chat is gone for good".
@@ -644,13 +649,13 @@ def main():
 
     mode = config.OUTPUT_MODE
     photo = caption = message = None
+    send_followup_text = False
 
-    if mode == "image":
+    if mode in ("image", "hybrid"):
         try:
             from card import render_card
 
             photo = render_card(mw, ox, date_label=date_label)
-            caption = format_caption(mw)
             print(f"Card rendered: {len(photo) // 1024} KB")
         except Exception as e:
             # The word must still go out if drawing fails for any reason.
@@ -659,15 +664,28 @@ def main():
 
     if mode == "text":
         message = format_message(mw, ox)
+    elif mode == "hybrid":
+        message = format_message(mw, ox)
+        if len(message) <= MAX_CAPTION_LEN:
+            caption = message
+        else:
+            caption = format_caption(mw)
+            send_followup_text = True
+    else:
+        caption = format_caption(mw)
+
+    if message:
         print(f"Message length: {len(message)} characters")
 
     sent = 0
     failed = []
     for chat_id in list(state["chat_ids"]):
-        if mode == "image":
-            result = send_photo(chat_id, photo, caption)
-        else:
+        if mode == "text":
             result = send_message(chat_id, message)
+        else:
+            result = send_photo(chat_id, photo, caption)
+            if result["status"] == "ok" and send_followup_text:
+                result = send_message(chat_id, message)
         status = result["status"]
 
         if status == "ok":

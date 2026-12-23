@@ -1,4 +1,4 @@
-"""End-to-end delivery tests: image mode, text mode, and the caption.
+"""End-to-end delivery tests: hybrid, image and text modes, and the caption.
 
 The Telegram calls are stubbed, so these never touch the network.
 """
@@ -96,6 +96,55 @@ def test_image_mode_falls_back_to_text_if_rendering_fails(bot, monkeypatch):
 
     assert len(sent) == 1
     assert "Merriam-Webster" in sent[0][1]
+
+
+def test_hybrid_mode_uses_full_text_as_caption_when_it_fits(bot, monkeypatch):
+    monkeypatch.setattr(main.config, "OUTPUT_MODE", "hybrid")
+    sent = []
+
+    def fake_send_photo(chat_id, photo, caption):
+        sent.append(("photo", chat_id, photo, caption))
+        return {"status": "ok", "detail": "", "migrate_to": None}
+
+    monkeypatch.setattr(main, "send_photo", fake_send_photo)
+    monkeypatch.setattr(main, "send_message", lambda *a: pytest.fail(
+        "must not send a separate message when the caption fits"
+    ))
+    main.main()
+
+    expected = main.format_message(mw(), ox())
+    assert len(expected) <= main.MAX_CAPTION_LEN
+    assert len(sent) == 1
+    assert sent[0][0] == "photo"
+    assert sent[0][1] == 42
+    assert sent[0][2].startswith(b"\x89PNG")
+    assert sent[0][3] == expected
+
+
+def test_hybrid_mode_sends_short_caption_then_text_when_too_long(bot, monkeypatch):
+    monkeypatch.setattr(main.config, "OUTPUT_MODE", "hybrid")
+    long_mw = {**mw(), "definition": "a long definition " * 80}
+    monkeypatch.setattr(main, "fetch_merriam_webster", lambda: long_mw)
+    sent = []
+
+    def fake_send_photo(chat_id, photo, caption):
+        sent.append(("photo", chat_id, caption))
+        return {"status": "ok", "detail": "", "migrate_to": None}
+
+    def fake_send_message(chat_id, text):
+        sent.append(("text", chat_id, text))
+        return {"status": "ok", "detail": "", "migrate_to": None}
+
+    monkeypatch.setattr(main, "send_photo", fake_send_photo)
+    monkeypatch.setattr(main, "send_message", fake_send_message)
+    main.main()
+
+    expected = main.format_message(long_mw, ox())
+    assert len(expected) > main.MAX_CAPTION_LEN
+    assert sent == [
+        ("photo", 42, main.format_caption(long_mw)),
+        ("text", 42, expected),
+    ]
 
 
 def test_caption_stays_within_telegrams_limit():

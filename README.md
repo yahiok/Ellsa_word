@@ -7,21 +7,16 @@ server, no hosting bill, no credit card.
 ## How it works
 
 There's no bot process running 24/7. Instead, GitHub runs `main.py` on a
-<<<<<<< Updated upstream
-daily schedule. Each run: checks Telegram for any chats the bot was
-added to or removed from since last time, fetches both words of the
-day, sends them to every chat on its list, then saves the updated list
-back into `chats.json` in the repo (that's how it remembers between runs).
-=======
 daily schedule. Each run:
 
 1. Checks Telegram for changes since last time (bot added to or removed
    from a group, `/start` or `/stop` from a private chat) and updates the
    saved chat list.
 2. Fetches today's words from Merriam-Webster and Oxford.
-3. Sends one combined post to every chat on the list -- an image card by
-   default, or the legacy text message -- unless that day's word was
-   already sent, so a manual re-run can't double-post.
+3. Sends one combined post to every chat on the list -- hybrid mode by
+   default (image card plus full text), or the image-only or legacy text
+   message -- unless that day's word was already sent, so a manual re-run
+   can't double-post.
 4. Commits the updated `chats.json` back to the repo (that's how it
    remembers between runs).
 
@@ -30,16 +25,24 @@ are down, the run fails without messaging anyone.
 
 ## What gets sent
 
-By default each post is a single 1080x1350 image card containing both
-words, their pronunciations, definitions and the Merriam-Webster example.
-`card.py` draws it with Pillow, using the ELLSA fonts and logo crops
-bundled in `assets/`.
+Each post is a 1080x1350 image card containing both words, their
+pronunciations, definitions and the Merriam-Webster example. `card.py`
+draws it with Pillow, using the ELLSA fonts and logo crops bundled in
+`assets/`.
 
-To send the old text message instead, set `OUTPUT_MODE = "text"` in
-`config.py` -- or set the `WOTD_OUTPUT_MODE` environment variable, which
-the workflow exposes as an `output_mode` choice on manual runs. If card
-rendering ever fails, the bot logs it and automatically falls back to the
-text message, so a drawing bug can't stop the daily word.
+By default the bot runs in **hybrid** mode: it tries to use the full text
+message as the card's caption. If that text fits within Telegram's
+1024-character photo caption limit, the card is sent with the full text as
+its caption; if it doesn't fit, the card is sent with the short caption
+followed immediately by the full text message.
+
+To send only the card with its short caption, set `OUTPUT_MODE = "image"`
+in `config.py`. To send only the old text message, set
+`OUTPUT_MODE = "text"` -- or set the `WOTD_OUTPUT_MODE` environment
+variable, which the workflow exposes as an `output_mode` choice on manual
+runs. If card rendering ever fails, the bot logs it and automatically
+falls back to the text message, so a drawing bug can't stop the daily
+word.
 
 The card art is adaptive: definitions of any length are wrapped, and the
 type is scaled down (then, as a last resort, ellipsized) until everything
@@ -156,4 +159,3 @@ agreed to. Options, in rough order of effort:
 
 Note that making the repo private does not erase the IDs already in the
 git history.
->>>>>>> Stashed changes
