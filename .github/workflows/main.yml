@@ -2,19 +2,32 @@ name: Send Word of the Day
 
 on:
   schedule:
-    # 06:17 UTC daily = 9:47 AM Iran Standard Time.
-    # Both dictionaries have posted their new word well before this
-    # (Merriam-Webster updates at 05:00 UTC). Adjust freely --
-    # https://crontab.guru is handy for editing this.
-    - cron: '0 6 * * *'
-  workflow_dispatch: {}  # lets you trigger a run manually from the Actions tab, for testing
+    # 09:53 Asia/Tehran. Deliberately NOT on the hour: GitHub's scheduler is
+    # busiest at :00 and delays (or drops) runs scheduled then. Expect a few
+    # minutes of drift regardless -- `schedule` is best-effort, not a clock.
+    - cron: '53 9 * * *'
+      timezone: 'Asia/Tehran'
+  workflow_dispatch:  # lets you trigger a run manually from the Actions tab, for testing
+    inputs:
+      output_mode:
+        description: 'What to send'
+        type: choice
+        options: [hybrid, image, text]
+        default: hybrid
 
 permissions:
   contents: write  # needed so the workflow can commit the updated chats.json back to the repo
 
+# A manual run and the scheduled run must never overlap: both would read the
+# same state, post twice, and race on the commit.
+concurrency:
+  group: word-of-the-day
+  cancel-in-progress: false
+
 jobs:
   send:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - name: Check out repo
         uses: actions/checkout@v7
@@ -23,6 +36,7 @@ jobs:
         uses: actions/setup-python@v7
         with:
           python-version: '3.11'
+          cache: pip
 
       - name: Install dependencies
         run: pip install -r requirements.txt
@@ -30,13 +44,30 @@ jobs:
       - name: Run bot
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          # Scheduled runs have no inputs, so this falls back to hybrid.
+          WOTD_OUTPUT_MODE: ${{ github.event.inputs.output_mode || 'hybrid' }}
         run: python main.py
 
       - name: Save updated chat list
+        # `always()` matters: main.py may exit non-zero (all sources down, or
+        # a few sends failed) *after* it has already consumed Telegram updates.
+        # Without this the chat list changes would be lost permanently.
+        if: always()
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add chats.json
-          git diff --staged --quiet || git commit -m "Update chat list [skip ci]"
-          git pull --rebase origin main
-          git push
+          if git diff --staged --quiet; then
+            echo "No chat-list changes."
+            exit 0
+          fi
+          git commit -m "Update chat list"
+          # Retry the push: another commit may have landed while we were running.
+          for attempt in 1 2 3; do
+            if git pull --rebase --autostash origin main && git push; then
+              exit 0
+            fi
+            echo "Push attempt $attempt failed; retrying..."
+            sleep 5
+          done
+          exit 1
